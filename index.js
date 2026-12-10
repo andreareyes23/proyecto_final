@@ -9,4 +9,4 @@ const server = new Server()
 //escuchar el puerto
 server.listen()
 
-console.log('Primer mensaje del backend')
+//console.log('Primer mensaje del backend')

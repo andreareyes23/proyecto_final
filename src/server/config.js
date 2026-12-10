@@ -1,6 +1,8 @@
 import express from 'express'
 import cors from 'cors'
 import morgan from 'morgan'
+import { dirname } from 'path'
+import { fileURLToPath } from 'url'
 
 class Server {
     constructor(){
@@ -16,6 +18,9 @@ class Server {
         this.app.use(morgan('dev')) //muestra por terminal información de la comunicación HTTP
         this.app.use(express.json()) //podemos leer los datos en formato JSON que llegan en el BODY del request
         //configurar un archvo estático
+        const __dirname = dirname(fileURLToPath(import.meta.url))
+        // console.log(__dirname + "/../../public")
+        this.app.use(express.static(__dirname + "/../../public"))
     }
 
     listen(){
